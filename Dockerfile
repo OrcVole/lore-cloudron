@@ -13,9 +13,9 @@
 
 FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee AS fetch
 
-ARG LORE_VERSION=0.11.0
-# sha256 of loreserver-v0.11.0-x86_64-unknown-linux-gnu.tar.gz, 17,212,388 bytes.
-ARG LORE_SHA256=0c7fb344ec44701ee63702c4eda67853d6b141cde44be482f52a8a490e6902b3
+ARG LORE_VERSION=0.12.0
+# sha256 of loreserver-v0.12.0-x86_64-unknown-linux-gnu.tar.gz, 17,264,366 bytes.
+ARG LORE_SHA256=9372eb024ff571063b8b783dc99281fed7d73c96e234770266736873443d773a
 
 # Pin the exact filename. The debug asset (lore-debug-...) is 353 MB and sorts adjacent
 # to the 15 MB one wanted here, and the CLI asset (lore-...) sorts adjacent too.

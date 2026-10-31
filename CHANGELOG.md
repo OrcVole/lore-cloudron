@@ -1,3 +1,8 @@
+[0.2.4]
+
+- Upstream EpicGames/lore 0.11.0 to 0.12.0. Security items confirmed in upstream's notes: TLS now rejects certificates chained through compromised eMudhra intermediates (RUSTSEC-2026-0382) and drops the emSign ECC Root CA - G3, Root CA - C1 and ECC Root CA - C3 built-in roots; TLS 1.3 handshake messages at the wrong encryption level abort (RUSTSEC-2026-0285); forced downgrade to classical key exchange is prevented (RUSTSEC-2026-0349); client session debug output no longer contains secrets (RUSTSEC-2026-0346).
+- Fixes a cross-process deadlock when several processes run commands on the same repository or shared store; upstream states that all processes using the store must run this version, so update your `lore` clients too. `repository verify` now fails on unreadable parts of the local store, `--dry-run` is side-effect free across the CLI, and expired OIDC access tokens are renewed with the refresh token. Nothing in the notes changes the server configuration or the on-disk format.
+
 [0.2.3]
 
 - Base image cloudron/base 6.0.0 to 6.0.1: Ubuntu security updates, including the removal of the compromised eMudhra emSign ECC Root CA - G3 from the trusted certificates.
