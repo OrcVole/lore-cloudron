@@ -13,9 +13,9 @@
 
 FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee AS fetch
 
-ARG LORE_VERSION=0.13.0
-# sha256 of loreserver-v0.13.0-x86_64-unknown-linux-gnu.tar.gz, 17,613,785 bytes (matches the digest GitHub lists for the asset, checked 2026-11-14).
-ARG LORE_SHA256=c9b212c0216a8d972850f117378ce4be1843679ee75b781973284afe1a3e5b98
+ARG LORE_VERSION=0.14.0
+# sha256 of loreserver-v0.14.0-x86_64-unknown-linux-gnu.tar.gz, 18,565,762 bytes (matches the digest GitHub lists for the asset, checked 2026-11-28).
+ARG LORE_SHA256=900c0b508d2bb8856d9de1824c457b10bd3b33c1e0927fdecd9ed8511446cf81
 
 # Pin the exact filename. The debug asset (lore-debug-...) is 353 MB and sorts adjacent
 # to the 15 MB one wanted here, and the CLI asset (lore-...) sorts adjacent too.
@@ -30,9 +30,10 @@ RUN mkdir -p /build && cd /build \
 
 FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
 
-# TRAP: the release tarball ships loreserver as rw-r--r--, with no exec bit. Running it
-# without chmod fails with "Permission denied", which misreads as a mount or security
-# fault. The chmod happens in the fetch stage above; COPY --from preserves the mode.
+# TRAP: earlier release tarballs shipped loreserver as rw-r--r--, with no exec bit (0.13.0 and
+# 0.14.0 ship it executable). Running it without the bit fails with "Permission denied", which
+# misreads as a mount or security fault. The chmod in the fetch stage above stays; COPY --from
+# preserves the mode.
 COPY --from=fetch /build/loreserver /app/code/bin/loreserver
 COPY --from=fetch /build/LICENSE.txt /app/code/UPSTREAM-LICENSE.txt
 COPY --from=fetch /build/THIRD-PARTY-NOTICES.txt /app/code/THIRD-PARTY-NOTICES.txt
