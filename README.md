@@ -11,8 +11,8 @@ command-line client and the language SDKs. Upstream's roadmap lists a web client
 | | |
 | --- | --- |
 | Upstream | <https://github.com/EpicGames/lore> |
-| Upstream version packaged | 0.8.6 |
-| Package version | 0.1.0 |
+| Upstream version packaged | 0.15.0 |
+| Package version | 0.2.7 |
 | Licence | MIT, both upstream and this packaging |
 | Architecture | `linux/amd64` only, see below |
 

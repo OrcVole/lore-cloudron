@@ -5,17 +5,17 @@
 # binary links cleanly against cloudron/base with no additional packages, verified with
 # the dynamic linker on 2026-08-04:
 #   linux-vdso, libgcc_s, libm, libc, ld-linux-x86-64 -- all present on the base.
-# Rechecked on cloudron/base 6.0.0 (Ubuntu 26.04) on 2026-10-16, and on 6.0.1 on 2026-10-22: the fetch stage below fails
+# Rechecked on cloudron/base 6.0.0 (Ubuntu 26.04) on 2026-10-16, on 6.0.1 on 2026-10-22, and on 6.0.2 on 2026-12-09: the fetch stage below fails
 # the build if ldd reports any library as not found.
 #
 # linux/amd64 only. The aarch64 Linux asset is built for Graviton3 with SVE
 # (...-neoverse-512tvb...) and is not a general arm64 build.
 
-FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee AS fetch
+FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b AS fetch
 
-ARG LORE_VERSION=0.14.0
-# sha256 of loreserver-v0.14.0-x86_64-unknown-linux-gnu.tar.gz, 18,565,762 bytes (matches the digest GitHub lists for the asset, checked 2026-11-28).
-ARG LORE_SHA256=900c0b508d2bb8856d9de1824c457b10bd3b33c1e0927fdecd9ed8511446cf81
+ARG LORE_VERSION=0.15.0
+# sha256 of loreserver-v0.15.0-x86_64-unknown-linux-gnu.tar.gz, 17,023,354 bytes (matches the digest GitHub lists for the asset, checked 2026-12-09).
+ARG LORE_SHA256=99e5ea68c9b555ab847d77e678faf3e9b4a57415f33547b3fa87393a0ae525ce
 
 # Pin the exact filename. The debug asset (lore-debug-...) is 353 MB and sorts adjacent
 # to the 15 MB one wanted here, and the CLI asset (lore-...) sorts adjacent too.
@@ -28,7 +28,7 @@ RUN mkdir -p /build && cd /build \
     && ./loreserver --version \
     && ! ldd ./loreserver | grep -q 'not found'
 
-FROM docker.io/cloudron/base:6.0.1@sha256:7b1e729960c3ca312d26e886917ba89483241bba0219ff292858e10d9d5768ee
+FROM docker.io/cloudron/base:6.0.2@sha256:3b2c72e405f6e04abd52d22fc285e08710df9e6bdaef3c1850b0c27f00d5bc7b
 
 # TRAP: earlier release tarballs shipped loreserver as rw-r--r--, with no exec bit (0.13.0 and
 # 0.14.0 ship it executable). Running it without the bit fails with "Permission denied", which

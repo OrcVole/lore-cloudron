@@ -6,8 +6,8 @@
   "description": "file://DESCRIPTION.md",
   "changelog": "file://CHANGELOG.md",
   "tagline": "Version control for very large binary assets",
-  "version": "0.2.6",
-  "upstreamVersion": "0.14.0",
+  "version": "0.2.7",
+  "upstreamVersion": "0.15.0",
   "healthCheckPath": "/health_check",
   "httpPort": 41339,
   "tcpPorts": {
@@ -49,5 +49,5 @@
     "assets",
     "rust"
   ],
-  "dockerImage": "ghcr.io/orcvole/lore-cloudron@sha256:513c4ab3c29aaa9338edd5413cc6743b54cac789eda247b9e96357469e780ce7"
+  "dockerImage": "ghcr.io/orcvole/lore-cloudron@sha256:1d64525a5d65a77a0040f7a49d1266fe8742d5b5c4475e2e6930a8d2b95f38a5"
 }

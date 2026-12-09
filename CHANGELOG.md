@@ -1,3 +1,17 @@
+[0.2.7]
+
+- Base image cloudron/base 6.0.2 (Ubuntu security updates).
+- Upstream EpicGames/lore 0.14.0 to 0.15.0. Security items confirmed in upstream's notes: a stack overflow in OIDC discovery is fixed (RUSTSEC-2026-0592); presigned redeem tokens are no longer recorded in traces; repository lookups and deletes no longer reveal whether a repository exists. This package ships without `[server.auth]`, so the first applies only if you added it. Upstream's notes state no migration. New in the server: branch scopes (`lore scope ...`, `lore branch create --scope`, which needs this server version). Scope data is stored under two new key types that an older server does not read, so before going back to 0.2.6, restore the backup taken before the update rather than keeping a store in which scopes were created.
+- Breaking changes for your `lore` clients: update them with the server, and stop a running Lore service with `lore service stop` after upgrading, because it refuses a client from another build (`Lore service unavailable`, 32). `lore branch list` lists only local branches (`--remote` lists the remote's). `lore link add` refuses a repository URL on another host than the remote, and some second mounts. `lore file dirty --check-dirty` marks only files whose name, size, mode or modified time differ. A merge that involves links is stored in a format older builds refuse while it is open, so finish or abort it before downgrading a client. Programs built against the C API must be rebuilt against the new `lore.h`.
+- Server behaviour changes: the branch metadata key `scope` is reserved for branch scopes, so remove or rename any value you stored under it before updating; lock requests naming more than 100 resources fail with `OUT_OF_RANGE` and a resource named twice fails with `INVALID_ARGUMENT`; handler and authorization timeouts answer `DEADLINE_EXCEEDED` instead of `CANCELLED`; changing the `unmergeable` repository metadata key needs `owner` or `admin` (on this package's unauthenticated server every caller holds `write`, which is enough, as for branch protection).
+- Not used here: the AWS store changes (no longer reads `~/.aws/config`; connection limits), edge servers in the helm chart, and every new optional server setting (`congestion_algorithm`, `max_lock_batch`, `[server.auth_service_client]`, `max_parallel_background_flushes`, `branch_list_share_window_millis`, `[topology.fixed] self_address`). The seeded `local.toml` keeps its keys and needs no change.
+- Going back to 0.2.6: possible until someone creates a branch scope. Scopes add two new kinds of stored record
+  that 0.14.0 rejects, so after that only restoring the backup taken before the update goes back.
+- Tested before release: a 0.14.0 client and a 0.15.0 client each read what the other wrote through the updated server, so
+  older command-line clients keep working against this server; the advice above is about the local Lore service.
+- Expected in the log: 0.15.0 prints 14 `ERROR` lines from OpenTelemetry at every start ("Callbacks for this
+  ObservableGauge ... will not be invoked"). They are upstream noise and do not affect the server.
+
 [0.2.6]
 
 - Upstream EpicGames/lore 0.13.0 to 0.14.0. No security items are stated in upstream's notes for this release, and they state no change to the on-disk store format. In a local trial a 0.13.0 store opened under 0.14.0, and 0.13.0 and 0.14.0 clients both cloned and pushed against the 0.14.0 server.
